@@ -1,14 +1,18 @@
 class Solution:
     def singleNumber(self, nums):
-        frequency_map = {}
-        
-        # Build the frequency map
+        xor2no = 0
         for num in nums:
-            frequency_map[num] = frequency_map.get(num, 0) + 1
-        
-        # Find the elements that appear only once
-        result = [num for num, count in frequency_map.items() if count == 1]
-        
+            xor2no ^= num
+
+        lowestBit = xor2no & -xor2no
+
+        result = [0, 0]
+        for num in nums:
+            if (lowestBit & num) == 0:
+                result[0] ^= num
+            else:
+                result[1] ^= num
+
         return result
 
 # Synced seamlessly with LeetHub Pro
