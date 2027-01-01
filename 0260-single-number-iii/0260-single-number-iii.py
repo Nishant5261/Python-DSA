@@ -1,19 +1,12 @@
 class Solution:
     def singleNumber(self, nums):
-        xor2no = 0
-        for num in nums:
-            xor2no ^= num
-
-        lowestBit = xor2no & -xor2no
-
-        result = [0, 0]
-        for num in nums:
-            if (lowestBit & num) == 0:
-                result[0] ^= num
-            else:
-                result[1] ^= num
-
-        return result
+        s=set()
+        for i in nums:
+            if i in s:
+                s.remove(i)
+                continue
+            s.add(i)
+        return list(s) 
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
