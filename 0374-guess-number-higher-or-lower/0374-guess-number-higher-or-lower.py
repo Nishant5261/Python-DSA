@@ -16,9 +16,10 @@ class Solution(object):
         left, right = 1, n
         while left <= right:
             mid = (left + right) // 2
-            if guess(mid)==0:
+            res=guess(mid)
+            if res==0:
                 return mid            
-            elif guess(mid)>0:
+            elif res>0:
                 left = mid + 1
             else:
                 right = mid - 1
